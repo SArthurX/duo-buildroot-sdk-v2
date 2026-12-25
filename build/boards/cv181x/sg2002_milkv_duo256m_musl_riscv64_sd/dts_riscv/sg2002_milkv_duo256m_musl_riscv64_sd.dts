@@ -6,6 +6,39 @@
 
 / {
 	model = "Milk-V Duo256M";
+
+	lab_demo_0 {
+		compatible = "milkv,lab-demo";
+		status = "okay";
+		label = "status-led";
+		channel-id = <0>;
+		blink-ms = <500>;
+		auto-start;
+	};
+
+	lab_demo_1 {
+		compatible = "milkv,lab-demo";
+		status = "okay";
+		label = "heartbeat-led";
+		channel-id = <1>;
+		blink-ms = <1000>;
+	};
+
+	lab_demo_2 {
+		compatible = "milkv,lab-demo";
+		status = "disabled";
+		label = "unused-channel";
+		channel-id = <2>;
+		blink-ms = <200>;
+	};
+
+	lab_led {
+		compatible = "milkv,lab-led";
+		status = "okay";
+		label = "ext-gp14-led";
+		led-gpios = <&porta 14 GPIO_ACTIVE_HIGH>;
+		default-blink-ms = <500>;
+	};
 };
 
 &mipi_rx {

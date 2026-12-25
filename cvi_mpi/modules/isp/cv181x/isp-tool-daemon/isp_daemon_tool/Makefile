@@ -109,7 +109,7 @@ $(TMP_FOLDER)/%.o: $(SDIR)/%.c | prepare $(TMP_FOLDER)
 	@echo [$(notdir $(CC))] $(notdir $@)
 
 $(TARGET): $(OBJS) $(COBJS)
-	@$(CXX) -o $@ $(OBJS) $(COBJS) $(ELFFLAGS) $(LOCAL_LDFLAGS)
+	@$(CXX) -o $@ $(OBJS) $(COBJS) $(ELFFLAGS) $(LOCAL_LDFLAGS) -ltinyalsa
 	@echo -e $(BLUE)[LINK]$(END)[$(notdir $(CXX))] $(notdir $@)
 
 $(TMP_FOLDER):
